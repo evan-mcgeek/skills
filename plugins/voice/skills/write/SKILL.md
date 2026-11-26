@@ -24,12 +24,12 @@ If there's no VOICE.md, say so in one line and suggest `/voice:init`. Don't impr
 
 Follow VOICE.md exactly: hard rules first, then structure, openers and closers, signature phrasing, formatting, and the AI tells to avoid. In practice:
 
-- Keep it as short as the user would. Most of their messages are shorter than your instinct.
+- Keep it as short as the user would. Most of their messages are shorter than your instinct. If VOICE.md has a length budget, stay inside it.
 - Signature phrases once or twice, in the spots VOICE.md says they belong. Never stack them.
 - No greeting, sign-off, summary headers, or corporate vocabulary unless VOICE.md says the user does that.
 - Grammar per the hard rule. If it says correct grammar, keep the rhythm and fix the slips.
 
-Run VOICE.md's final checklist before handing it over.
+Before handing it over, do a cut pass: delete each sentence in turn, and leave it deleted if the message still works. Then run VOICE.md's final checklist.
 
 ## 4. Deliver
 

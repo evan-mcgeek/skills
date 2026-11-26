@@ -77,6 +77,7 @@ Follow `references/voice-template.md`:
 
 - Written as **instructions to the agent**, not a description of the user.
 - **Hard rules at the top.**
+- A **length budget** per message type (section 1a of the template), set from the measured sample medians. Agents write longer than people by default, so this is what keeps drafts short.
 - Every signature phrase comes with **where** it naturally occurs, and a reminder to use it once or twice per message. Misplaced tics read like parody. Spoken fillers ("you know", "I mean") go in the spoken section only, unless the writing samples show them too.
 - **Worked example messages** for each common message type.
 - **Placeholder names** (`@Name`) in examples, never real colleagues.

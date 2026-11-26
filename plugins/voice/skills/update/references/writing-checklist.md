@@ -5,7 +5,7 @@ Go through every item with the samples in front of you. Write down concrete evid
 ## Structure
 - How does a message open? @mention, greeting, straight to content, lowercase?
 - How does it close? cc line, question, next step, sign-off, nothing?
-- Typical length. Share of 1-3 line messages vs. long ones.
+- Length per message type, measured: median and longest lines/sentences for replies, updates, investigations, tickets, chat, email. The median sets the length budget, not the longest.
 - Shape of long messages: context → numbered points → conclusion word → ask? Something else?
 - Do quick updates drop the subject or start lowercase ("all good", "upd: ...")?
 - How does it change per channel? Team chat (Teams, Slack) is often much shorter and looser than tickets or email: less structure, more emoji, no explanations.
