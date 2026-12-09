@@ -1,6 +1,6 @@
 ---
 name: update
-description: Tune an existing VOICE.md without rebuilding it. Invoked as /voice:update. Works from the user's comments on how agent output sounds ("too polished", "I'd never say that"), their corrections to drafts, new writing samples, or a fresh spoken interview, and changes only the parts of VOICE.md that need it. Use when the user wants to adjust, tune, fix or refresh their voice profile, says agent output doesn't sound like them, wants to add a new channel, or wants to redo the interview. To build a VOICE.md from scratch, use /voice:init.
+description: Tune an existing VOICE.md without rebuilding it. Invoked as /voice:update. Works from the user's comments on how agent output sounds ("too polished", "I'd never say that"), their corrections to drafts, new writing samples, or a fresh spoken interview, and changes only the parts of VOICE.md that need it. Use when the user wants to adjust, tune, fix or refresh their voice profile, says agent output doesn't sound like them, wants to add a new channel, wants to redo the interview, or wants to pick up the plugin's latest guidance. To build a VOICE.md from scratch, use /voice:init.
 ---
 
 # /voice:update
@@ -16,6 +16,12 @@ If there's no VOICE.md, suggest `/voice:init` and stop.
 
 If `voice-samples.md` sits next to it, load that too.
 It's the evidence base for checking any change.
+
+Then compare VOICE.md with the plugin's current guidance, on every run, whatever the user came for: `references/voice-template.md` and `references/ai-tells.md`.
+The plugin keeps improving after a VOICE.md is built, so look for template sections it lacks (e.g. a length budget, team chat) and tells its AI-tells section doesn't cover.
+Fill a missing section from `voice-samples.md`, never from the template's placeholders.
+Add a tell only where the samples don't show the user doing it.
+These go into the proposal in step 3 next to the user's own changes.
 
 ## 2. Pick how to tune
 
