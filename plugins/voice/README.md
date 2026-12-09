@@ -7,7 +7,7 @@ It's a set of 4 skills:
 1. `/voice:init`: one-time setup. Learns from examples of your own pre-AI writing (Slack, email, Jira, docs, whatever you use), runs a short spoken interview and builds your `VOICE.md`.
 2. `/voice:write`: writes as you (messages, comments, tickets, emails, docs). It's the default whenever an agent writes under your name.
 3. `/voice:speak`: speaks as you (voice mode, voice notes, talking points).
-4. `/voice:update`: tunes your `VOICE.md` anytime. Tell it what sounds off, paste an agent draft next to your own rewrite, add more samples or redo the interview.
+4. `/voice:update`: tunes your `VOICE.md` anytime. Tell it what sounds off, paste an agent draft next to your own rewrite, add more samples or redo the interview. Every run also brings it up to date with the plugin's latest guidance.
 
 ## Install
 
