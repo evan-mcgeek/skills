@@ -23,7 +23,7 @@ Infer it from what the user said, or ask.
 Several can be combined in one run.
 
 - **Comments.** The user says what's off in plain words: "too formal", "I never start with 'as well'", "no emoji with my boss". Turn each into a concrete change to a specific line. For "too long" or "too verbose", tighten the length budget (section 1a of the template, add it if missing, measured from `voice-samples.md`) rather than adding more prose rules.
-- **Corrections.** The user pastes an agent draft next to their own rewrite, or points to messages agents already posted as them. Compare the two: every edit they made is a signal. Only patterns go into VOICE.md; one-off content fixes don't.
+- **Corrections.** The user pastes an agent draft next to their own rewrite, or points to messages agents already posted as them. Compare the two: every edit they made is a signal. Only patterns go into VOICE.md; one-off content fixes don't. If the user's edits strip a pattern from `references/ai-tells.md`, add it to VOICE.md's AI tells section.
 - **New samples.** More of their own writing, e.g. a channel init didn't cover. Collect and filter per `references/collecting-samples.md`, analyze with `references/writing-checklist.md`, and append them to `voice-samples.md`.
 - **New interview.** Redo or add the spoken section. Run it exactly as `/voice:init` does: voice mode in the Claude chat app (the sound-wave icon, not the dictation microphone), a minute or two per topic, no interrupting, no steering. Analyze with `references/speaking-checklist.md` and merge into the spoken section per `references/voice-template.md`. In Claude Code, say plainly that the interview works much better in the chat app, and offer dictation as a fallback.
 

@@ -45,7 +45,7 @@ Read every sample. Rare habits (a strikethrough self-correction, the one joke th
 
 Work through `references/writing-checklist.md`. Record concrete evidence: a short quote and roughly how often it appears.
 
-Screen for AI-written samples that slipped through: section headers like "Summary / Action Points / Expected Outcome" or "Proposed Changes", em dashes from someone who never uses them, corporate vocabulary ("leverage", "seamless", "pinpoint"), a greeting and sign-off from someone who never greets. List the suspicious ones and ask whether the user wrote them. Leave them out until confirmed.
+Screen for AI-written samples that slipped through: section headers like "Summary / Action Points / Expected Outcome" or "Proposed Changes", em dashes from someone who never uses them, corporate vocabulary ("leverage", "seamless", "pinpoint"), a greeting and sign-off from someone who never greets, and the rest of `references/ai-tells.md`. List the suspicious ones and ask whether the user wrote them. Leave them out until confirmed.
 
 ## 3. Spoken interview
 

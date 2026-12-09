@@ -27,6 +27,7 @@ Once `/voice:speak` is on, every reply is in the user's voice until they say sto
 - Put each phrase where the user actually puts it. An explanation starter doesn't open a greeting; a trailing tag goes after an added point, not on every sentence. Greetings are plain, the way they'd actually say hi.
 - One or two signature phrases per piece. Stacking every catchphrase is the fastest way to sound fake.
 - Hard rules from VOICE.md still apply (tone, scope, not pointing out anyone's mistakes).
+- The content, vocabulary, sentence-pattern and chatbot-residue tells in `references/ai-tells.md` give speech away too.
 
 ## 4. Built to be heard
 
