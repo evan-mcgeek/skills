@@ -215,7 +215,7 @@ terminal size. ANSI art itself is static, so responsiveness has to come from
    # show.sh — render logo.png to fit the current terminal, every run
    cols=$(tput cols 2>/dev/null || echo 80)
    if command -v chafa >/dev/null 2>&1; then
-     chafa --size "${cols}x" --animate off --relative off "$(dirname "$0")/logo.png"
+     chafa -f symbols --size "${cols}x" --animate off --relative off --polite on "$(dirname "$0")/logo.png"
    else
      python3 "$(dirname "$0")/img2ansi.py" "$(dirname "$0")/logo.png" -w "$cols"
    fi
@@ -248,17 +248,15 @@ Always tell the user which strategy you used and how to change the width.
    engines here do this; verify if you hand-edited.
 3. **No stray cursor moves** in a static deliverable (no `\x1b[?25l`,
    `\x1b[<n>A`, `\x1b[2J` unless intended).
-4. **Preview it — always, before handing it over.** The user cannot picture an
-   escape-code blob; they need to *see* the render next to the source. In order
-   of fidelity:
-   - `terminal:vhs-cli-demos` skill, if available — a real terminal screenshot.
-   - `scripts/ansi2png.py IN -o OUT.png` — bundled rasteriser, no terminal
-     capture pipeline needed (needs Pillow). Use `--mode text` for ascii-art
-     files, `--mode blocks` (default) for half-block. It understands the
-     block-element glyphs chafa emits.
-   - Failing both, print it in your own session and paste a trimmed sample.
-   Then build a source-vs-render comparison image and send it with
-   `SendUserFile`. Do this even for a quick job.
+4. **Preview it.** The user cannot picture an escape-code blob; they need to
+   *see* the render next to the source. Skip this for a quick look the user
+   already sees in their own terminal.
+   - `scripts/ansi2png.py IN -o OUT.png` is the bundled rasteriser (needs
+     Pillow). Use `--mode text` for ascii-art files, `--mode blocks` (default)
+     for half-block. It understands the block-element glyphs chafa emits.
+   - Without Pillow, print it in your own session and paste a trimmed sample.
+   Show the render next to the source with whatever file or image tool the
+   host has.
 5. **Sanity-check fidelity.** Compare to the source: are the dominant colours
    right, is the subject centred and recognisable, did a transparent background
    turn muddy? If it looks wrong, the usual fixes are: increase width, switch

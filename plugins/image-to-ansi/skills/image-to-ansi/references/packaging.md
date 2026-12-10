@@ -29,7 +29,7 @@ cols=$(tput cols 2>/dev/null || echo 80)
 # leave a small margin so it never wraps
 cols=$((cols > 4 ? cols - 2 : cols))
 if command -v chafa >/dev/null 2>&1; then
-  exec chafa --size "${cols}x" --animate off --relative off "$here/banner.png"
+  exec chafa -f symbols --size "${cols}x" --animate off --relative off --polite on "$here/banner.png"
 elif command -v python3 >/dev/null 2>&1; then
   exec python3 "$here/img2ansi.py" "$here/banner.png" -w "$cols"
 else
@@ -117,9 +117,9 @@ func (m model) renderLogo(width int) string {
     if s, ok := m.logoCache[width]; ok {
         return s
     }
-    out, _ := exec.Command("chafa",
+    out, _ := exec.Command("chafa", "-f", "symbols",
         "--size", fmt.Sprintf("%dx", width),
-        "--animate", "off", "--relative", "off",
+        "--animate", "off", "--relative", "off", "--polite", "on",
         m.logoPath).Output()
     m.logoCache[width] = string(out)
     return string(out)
