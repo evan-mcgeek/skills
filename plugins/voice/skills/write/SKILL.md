@@ -29,7 +29,7 @@ Follow VOICE.md exactly: hard rules first, then structure, openers and closers, 
 - No greeting, sign-off, summary headers, or corporate vocabulary unless VOICE.md says the user does that.
 - Grammar per the hard rule. If it says correct grammar, keep the rhythm and fix the slips.
 
-Before handing it over, do a cut pass: delete each sentence in turn, and leave it deleted if the message still works. Then run VOICE.md's final checklist, and check the draft against `references/ai-tells.md`.
+It's ready when it fits VOICE.md's length budget, no sentence can go without the message losing something, it passes VOICE.md's final checklist, and it has none of the tells in `references/ai-tells.md`.
 
 ## 4. Deliver
 
