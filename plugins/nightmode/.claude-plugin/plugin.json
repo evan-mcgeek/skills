@@ -1,0 +1,9 @@
+{
+  "name": "nightmode",
+  "description": "Hand Claude a task before bed. It works through the night without prompts, stays out of production, verifies end to end and leaves a morning report. /nightmode:nightmode <task> starts it, /nightmode:nightmode stop ends it early.",
+  "author": {
+    "name": "Ivan Yanowsky",
+    "email": "evan.mcgeek@gmail.com"
+  },
+  "homepage": "https://github.com/evan-mcgeek/skills"
+}
