@@ -33,6 +33,14 @@
         "name": "Ivan Yanowsky"
       },
       "source": "./plugins/system-design"
+    },
+    {
+      "name": "nightmode",
+      "description": "Hand Claude a task before bed. It works through the night without prompts, stays out of production, verifies end to end and leaves a morning report.",
+      "author": {
+        "name": "Ivan Yanowsky"
+      },
+      "source": "./plugins/nightmode"
     }
   ]
 }

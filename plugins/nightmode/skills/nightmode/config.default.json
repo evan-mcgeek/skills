@@ -1,0 +1,86 @@
+{
+  "hours": 9,
+  "paths": {
+    "progress": "~/nightmode/{date}-{slug}-plan.md",
+    "report": "~/nightmode/{date}-{slug}-report.md"
+  },
+  "stop": {
+    "max_blocks": 12,
+    "wrapup_minutes": 30
+  },
+  "git": {
+    "branch_prefix": "nightmode/",
+    "checkpoint_commits": true
+  },
+  "guard": {
+    "prod_patterns": [
+      "--profile[ =]['\"]?[\\w-]*prod",
+      "AWS_(DEFAULT_)?PROFILE=['\"]?[\\w-]*prod",
+      "(\\s-o|--target-org|\\s-u|--target-dev-hub)[ =]['\"]?[\\w.@-]*prod",
+      "--(context|kube-context)[ =]['\"]?[\\w.@:/-]*prod",
+      "--(project|subscription)[ =]['\"]?[\\w.-]*prod",
+      "https?://[^\\s/'\"]*prod(?!uct)",
+      "\"\\w*(org|alias|username|env|profile|context|project)\\w*\"\\s*:\\s*\"[^\"]*prod(?!uct)"
+    ],
+    "explicit_target": [
+      {
+        "uses": "(^|[;&|(]\\s*|\\s)aws\\s+(?!sso\\b|configure\\b|--version)",
+        "target": "--profile[ =]|AWS_PROFILE=",
+        "reason": "name the AWS profile explicitly (--profile <non-prod profile>); a default profile could be prod."
+      },
+      {
+        "uses": "\\bsf\\s+(data|apex|api|project|sobject|org\\s+(open|display))\\b",
+        "target": "(\\s-o|--target-org)[ =]",
+        "reason": "name the Salesforce org explicitly (-o <sandbox alias>); the default target org could be prod."
+      },
+      {
+        "uses": "\\bkubectl\\s+(?!config\\b|version\\b)",
+        "target": "--context[ =]",
+        "reason": "name the kube context explicitly (--context <non-prod>); the current context could be prod."
+      }
+    ],
+    "outward_bash": [
+      "{GIT}push\\b",
+      "\\bgh\\s+pr\\s+(create|merge|comment|review|edit|close|ready)\\b",
+      "\\bgh\\s+(issue|release)\\s+(create|comment|edit|close)\\b",
+      "\\bgh\\s+api\\b[^;&|]*((-X|--method)[ =]?(?i:post|patch|put|delete)|\\s-[fF]\\s|--(raw-)?field\\b|--input\\b)",
+      "\\bglab\\s+mr\\s+(create|merge|note|close)\\b"
+    ],
+    "outward_tools": [
+      "^mcp__.+?__(create|update|edit|delete|remove|add|transition|merge|push|publish|send|post|reply|upload|comment|executeWrite|executeDestructive|use_figma)"
+    ],
+    "allow_tools": [],
+    "destructive_bash": [
+      "{GIT}(reset\\s+[^;&|]*--hard|clean\\s+[^;&|]*-\\w*f|stash\\b|checkout\\s+[^;&|]*\\s--(\\s|$)|restore\\b|branch\\s+[^;&|]*-D\\b|push\\s+[^;&|]*(--force|\\s-f\\b|\\s\\+))"
+    ],
+    "login_commands": [
+      "\\baws\\s+sso\\s+login\\b",
+      "\\baz\\s+login\\b",
+      "\\bgcloud\\s+auth\\s+login\\b",
+      "\\bsf\\s+org\\s+login\\b",
+      "\\bgh\\s+auth\\s+login\\b"
+    ]
+  },
+  "preflight": {
+    "aws_sso": {
+      "enabled": true,
+      "login_hint": "aws sso login"
+    },
+    "require_ac_power": true,
+    "min_disk_gb": 20,
+    "checks": [
+      {
+        "name": "GitHub CLI",
+        "command": "gh auth status",
+        "fix": "gh auth login",
+        "level": "warn"
+      }
+    ]
+  },
+  "workflow": {
+    "e2e": "the repo's own end-to-end suite or a browser/emulator run of the changed flow",
+    "design_check": "",
+    "review": "fresh subagents, each given the diff, the acceptance criteria and one concern",
+    "house_rules": []
+  }
+}
